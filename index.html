@@ -103,6 +103,7 @@ select:focus-visible,input:focus-visible,button:focus-visible{outline:none;borde
   display:block;font:800 54px/1.1 Unbounded,"DM Sans",system-ui,sans-serif;letter-spacing:-.02em;text-shadow:0 0 22px rgba(255,224,138,.65),0 2px 0 rgba(125,15,18,.5);
   color:var(--res-num);font-variant-numeric:tabular-nums;
 }
+.res b#rb{font-size:38px}
 .res span{display:block;margin-top:8px;color:var(--res-mu);font-size:14px}
  
 .sec{display:none}.sec.on{display:block}
@@ -124,6 +125,7 @@ footer{display:flex;align-items:center;justify-content:center;gap:10px;color:var
   h1{font-size:23px}
   .card{padding:14px}
   .res b{font-size:52px}
+  .res b#rb{font-size:34px}
   .row{grid-template-columns:22px 1fr 1fr 30px;gap:6px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -198,14 +200,19 @@ function calc(){
   });
   $('ra').textContent=cr?(pts/cr).toFixed(2):'–';
   $('ra2').textContent=cr?('Total credits: '+cr+' · Grade points: '+pts):'Enter grades and credits';
-  var sum=0,n=0,p2=0,c2=0,allc=true;
+  var sum=0,n=0,totalCredits=0;
   [].forEach.call($('sems').children,function(r){
     var i=r.querySelectorAll('input'),s=num(i[0].value),c=num(i[1].value);
-    if(s!==null&&s>=0&&s<=10){sum+=s;n++;if(c!==null&&c>0){p2+=s*c;c2+=c}else allc=false}
+    if(s!==null&&s>=0&&s<=10){sum+=s;n++}
+    if(c!==null&&c>0){totalCredits+=c}
   });
-  $('rb').textContent=n?(sum/n).toFixed(2):'–';
-  var w=(n&&allc)?' · Credit-weighted: '+(p2/c2).toFixed(2):'';
-  $('rb2').textContent=n?('Average of '+n+' semester'+(n>1?'s':'')+w):'Enter the SGPA of each semester';
+  var cgpa=n?(sum/n).toFixed(2):null;
+  var remaining=Math.max(0,160-totalCredits);
+  var cleanCredits=function(value){return value.toFixed(2).replace(/\.?0+$/,'')};
+  $('rb').textContent=cgpa?'YOUR CGPA IS: '+cgpa:'–';
+  $('rb2').textContent=cgpa?
+    ('Credits entered: '+cleanCredits(totalCredits)+' · '+(remaining>0?'You need '+cleanCredits(remaining)+' credits to graduate':'Graduation credit requirement met')):
+    'Enter the SGPA of each semester';
   var m=num($('mo').value),t=num($('mt').value);
   if(m!==null&&t!==null&&t>0&&m>=0&&m<=t){
     var pc=m/t*100,g=pc>=90?'O':pc>=80?'E':pc>=70?'A':pc>=60?'B':pc>=50?'C':pc>=40?'D':'F';
