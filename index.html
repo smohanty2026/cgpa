@@ -211,7 +211,7 @@ function calc(){
   var cleanCredits=function(value){return value.toFixed(2).replace(/\.?0+$/,'')};
   $('rb').textContent=cgpa?'YOUR CGPA IS: '+cgpa:'–';
   $('rb2').textContent=cgpa?
-    ('Credits entered: '+cleanCredits(totalCredits)+' · '+(remaining>0?'You need '+cleanCredits(remaining)+' credits to graduate':'Graduation credit requirement met')):
+    ('Credits entered: '+cleanCredits(totalCredits)+' . '+(remaining>0?'You need '+cleanCredits(remaining)+' credits to graduate':'Graduation credit requirement met')):
     'Enter the SGPA of each semester';
   var m=num($('mo').value),t=num($('mt').value);
   if(m!==null&&t!==null&&t>0&&m>=0&&m<=t){
