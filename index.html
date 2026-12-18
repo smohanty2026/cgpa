@@ -46,13 +46,13 @@ body{
 body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:radial-gradient(var(--dot) 1px,transparent 1.2px);background-size:22px 22px}
 main{max-width:560px;width:100%;margin:0 auto;flex:1}
 h1{
-  font:800 30px/1.15 Unbounded,"DM Sans",system-ui,sans-serif;letter-spacing:-.01em;margin:10px 0 22px;
+  font:800 32px/1.15 "Bricolage Grotesque","DM Sans",system-ui,sans-serif;letter-spacing:-.02em;margin:10px 0 22px;
   background:linear-gradient(90deg,var(--h1a),var(--h1b));-webkit-background-clip:text;background-clip:text;
   -webkit-text-fill-color:transparent;color:transparent;filter:drop-shadow(0 0 16px var(--glow));
 }
  
 /* Tabs: segmented control */
-.tabs{display:flex;gap:4px;padding:5px;margin-bottom:14px;background:var(--card);border:1px solid var(--bd);border-radius:16px;box-shadow:var(--shadow);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.tabs{display:flex;gap:4px;padding:5px;margin-bottom:14px;background:var(--card);border:1px solid transparent;border-radius:16px;box-shadow:0 10px 28px -20px rgba(125,15,18,.45);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
 .tabs button{font-family:Unbounded,"DM Sans",system-ui,sans-serif;
   flex:1;padding:10px 6px;border:0;background:transparent;color:var(--mu);
   border-radius:10px;font-size:12px;font-weight:600;cursor:pointer;
@@ -62,7 +62,7 @@ h1{
 .tabs button.on{background:var(--res-bg);color:#fff;box-shadow:0 6px 16px -6px var(--glow)}
  
 /* Card */
-.card{background:var(--card);border:1px solid var(--bd);border-radius:22px;padding:20px;box-shadow:var(--shadow);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
+.card{background:var(--card);border:1px solid transparent;border-radius:22px;padding:20px;box-shadow:0 14px 34px -24px rgba(125,15,18,.5);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
  
 /* Rows */
 .row{display:grid;grid-template-columns:28px 1fr 1fr 34px;gap:8px;align-items:center;margin-bottom:8px}
