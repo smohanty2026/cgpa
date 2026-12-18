@@ -15,8 +15,7 @@
   --card:rgba(255,255,255,.7);--solid:#ffffff;--bd:rgba(214,158,28,.45);--ibd:rgba(13,27,61,.16);
   --in:rgba(255,255,255,.8);
   --res-bg:linear-gradient(135deg,#7d0f12 0,#c8201f 55%,#f0a91c 135%);--res-tx:#fff;--res-mu:rgba(255,255,255,.82);--res-num:#ffe08a;
-  --mesh:radial-gradient(55% 45% at 10% 6%,#ffc4be 0,transparent 62%),radial-gradient(45% 40% at 94% 16%,#ffe08f 0,transparent 62%),radial-gradient(60% 50% at 70% 100%,#b7c6f0 0,transparent 62%);
-  --bg:#f3f4fa;
+  --mesh:radial-gradient(55% 45% at 10% 6%,#ffc4be 0,transparent 62%),radial-gradient(45% 40% at 94% 16%,#ffe08f 0,transparent 62%),radial-gradient(60% 50% at 70% 100%,#b7c6f0 0,transparent 62%),#f3f4fa;
   --dot:rgba(13,27,61,.09);
   --glow:rgba(200,32,31,.55);
   --h1a:#b3151a;--h1b:#f0a91c;
@@ -28,8 +27,7 @@
     --card:rgba(14,27,66,.62);--solid:#0f1d47;--bd:rgba(255,201,60,.28);--ibd:rgba(255,255,255,.16);
     --in:rgba(255,255,255,.06);
     --res-bg:linear-gradient(135deg,#7d0f12 0,#c8201f 55%,#f0a91c 135%);--res-num:#ffe08a;
-    --mesh:radial-gradient(55% 45% at 10% 6%,#8f1414 0,transparent 62%),radial-gradient(45% 40% at 94% 16%,#8a6209 0,transparent 62%),radial-gradient(60% 50% at 70% 100%,#16328a 0,transparent 62%);
-    --bg:#060d22;
+    --mesh:radial-gradient(55% 45% at 10% 6%,#8f1414 0,transparent 62%),radial-gradient(45% 40% at 94% 16%,#8a6209 0,transparent 62%),radial-gradient(60% 50% at 70% 100%,#16328a 0,transparent 62%),#060d22;
     --dot:rgba(255,214,102,.07);
     --glow:rgba(240,169,28,.45);
     --h1a:#ffe9a3;--h1b:#ff6a4d;
@@ -37,7 +35,7 @@
   }
 }
 *{box-sizing:border-box}
-html{min-height:100%;background-color:var(--bg);background-image:radial-gradient(var(--dot) 1px,transparent 1.2px),var(--mesh);background-size:22px 22px,100% 100%;background-repeat:repeat,no-repeat}
+html{height:100%;background:var(--mesh);background-repeat:no-repeat;background-size:100% 100%;background-attachment:fixed}
 body{min-height:100vh;background:transparent}
 body{
   margin:0;color:var(--tx);
@@ -46,6 +44,7 @@ body{
   display:flex;flex-direction:column;min-height:100vh;
   -webkit-font-smoothing:antialiased;
 }
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:radial-gradient(var(--dot) 1px,transparent 1.2px);background-size:22px 22px}
 main{max-width:560px;width:100%;margin:0 auto;flex:1}
 h1{
   font:800 32px/1.15 "Bricolage Grotesque","DM Sans",system-ui,sans-serif;letter-spacing:-.02em;margin:10px 0 22px;
