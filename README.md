@@ -16,7 +16,7 @@ A simple, single-page CGPA / SGPA calculator that runs in the browser. No instal
 | B | 60 to <70 | 7 |
 | C | 50 to <60 | 6 |
 | D | 40 to <50 | 5 |
-| F | below 40 | 2 |
+| F | <40 | 2 |
 | M (Malpractice) | – | 0 |
 | S (Absent) | – | 0 |
 
