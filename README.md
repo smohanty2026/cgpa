@@ -20,7 +20,7 @@ A simple, single-page CGPA / SGPA calculator that runs in the browser. No instal
 | M (Malpractice) | – | 0 |
 | S (Absent) | – | 0 |
 
-## Run it
-Open `index.html` in any browser.
+## Demo
+Open `https://smohanty2026.github.io/cgpa/` in any browser.
 
 © Sabyasachi Mohanty
